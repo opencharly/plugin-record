@@ -53,6 +53,22 @@ func newFakeExecutor() *fakeExecutor {
 	}
 }
 
+// StateCommit serves the same contract's state write; the fake accepts it.
+func (f *fakeExecutor) StateCommit(_ context.Context, _ *proto.StateCommitRequest, _ ...grpc.CallOption) (*proto.Empty, error) {
+	return &proto.Empty{}, nil
+}
+
+// Put serves the host store write the same contract adds; the fake accepts and answers.
+func (f *fakeExecutor) Put(_ context.Context, _ *proto.StorePutRequest, _ ...grpc.CallOption) (*proto.StorePutReply, error) {
+	return &proto.StorePutReply{}, nil
+}
+
+// Get serves the host store read the spec release's plugin contract adds (D-PROTO-13); the
+// fake answers an empty value.
+func (f *fakeExecutor) Get(_ context.Context, _ *proto.StoreGetRequest, _ ...grpc.CallOption) (*proto.StoreGetReply, error) {
+	return &proto.StoreGetReply{}, nil
+}
+
 func (f *fakeExecutor) RunCapture(_ context.Context, req *proto.RunRequest, _ ...grpc.CallOption) (*proto.CaptureReply, error) {
 	s := req.Script
 	f.mu.Lock()

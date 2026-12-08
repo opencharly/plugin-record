@@ -42,7 +42,8 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 // (schema/record.cue), which the host splices onto the base and validates every
 // authored `record:` step's plugin_input against.
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta("2026.182.1805",
+	return sdk.NewMeta(
 		[]sdk.ProvidedCapability{{Class: "verb", Word: "record", InputDef: "#RecordInput"}},
-		schemaFS)
+		schemaFS,
+	)
 }
