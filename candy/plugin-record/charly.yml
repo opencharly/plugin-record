@@ -7,9 +7,7 @@ plugin-record:
             plugin SDK (github.com/opencharly/sdk). charly's loader fetches this candy's repo,
             go-builds the provider binary on the HOST, and serves it OUT-OF-PROCESS via
             LocalTransport — so the asciinema/wf-recorder/pixelflux recording driver lives
-            HERE, out of charly's core check surface (the first live-verb dep-shed of the
-            EXEC-based kind, after the PORT-based candy/plugin-mcp/spice/kube). Since the
-            schema-compaction cutover an authored `record:` step desugars to the internal
+            HERE, out of charly's core check surface. An authored `record:` step desugars to the internal
             plugin/plugin_input envelope, and every record-exclusive modifier
             (method/record_name/record_mode/record_fps/record_audio/text/artifact/settle_ms — `record: run`
             sends a command into the recording and waits for its output to settle) lives
