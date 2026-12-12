@@ -19,8 +19,7 @@ package params
 // Since the schema-compaction cutover the per-verb fields LEFT core #Op: an
 // authored `record: <method>` step (scalar sugar) or `record: {method: …,
 // record_name: …}` (map form) desugars to the INTERNAL plugin/plugin_input
-// envelope, and every record-exclusive modifier lives HERE — the former core
-// #RecordMethod enum is this def's `method` field. The shared assertion
+// envelope, and every record-exclusive modifier lives HERE — the method enum is this def's `method` field. The shared assertion
 // matchers (exit_status/stdout/stderr) and the general `timeout` stay on core
 // #Op, read off the step Op by the provider.
 //
@@ -28,8 +27,8 @@ package params
 // (gengotypes + the load-gate compile) AND splices onto the base (base ++ plugin
 // is a def-name collision check, not a base-reference resolver).
 type RecordInput struct {
-	// method — the record method to dispatch (the former core #RecordMethod
-	// enum; also the scalar-sugar primary: `record: <method>`).
+	// method — the record method to dispatch (also
+	// the scalar-sugar primary: `record: <method>`).
 	Method string `yaml:"method,omitempty" json:"method"`
 
 	// record_name — the recording session name (default "default").
