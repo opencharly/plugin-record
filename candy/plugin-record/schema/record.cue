@@ -12,12 +12,13 @@
 //     validates every authored `record:` step's plugin_input against
 //     #RecordInput.
 //
-// Since the schema-compaction cutover the per-verb fields LEFT core #Op: an
-// authored `record: <method>` step (scalar sugar) or `record: {method: …,
-// record_name: …}` (map form) desugars to the INTERNAL plugin/plugin_input
-// envelope, and every record-exclusive modifier lives HERE — the method enum is this def's `method` field. The shared assertion
-// matchers (exit_status/stdout/stderr) and the general `timeout` stay on core
-// #Op, read off the step Op by the provider.
+// The verb's own fields are not on core #Op: an authored `record: <method>`
+// step (scalar sugar) or `record: {method: …, record_name: …}` (map form)
+// desugars to the INTERNAL plugin/plugin_input envelope, and every
+// record-exclusive modifier lives HERE — the method enum is this def's
+// `method` field. The shared assertion matchers (exit_status/stdout/stderr)
+// and the general `timeout` stay on core #Op, read off the step Op by the
+// provider.
 //
 // SELF-CONTAINED: it references NO base def, so it compiles standalone
 // (gengotypes + the load-gate compile) AND splices onto the base (base ++ plugin
@@ -84,7 +85,7 @@
 	// renderer — agg rendering backend: "swash" (default) or "resvg".
 	renderer?: string @go(Renderer)
 
-	// --- session method (Cutover A instrument model — venue-side session; the
+	// --- session method (venue-side session; the
 	// tmux transport IS the session, already invocation-surviving) ---
 	// action — the session lifecycle action (start/stop/status); empty means start
 	// (the default lifecycle action, mirroring the instrument phase bracket).
