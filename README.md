@@ -54,7 +54,7 @@ The R10 consumer is a desktop pod bed whose check composes this plugin (the
   verb + provider), `methods.go` (the session methods), `schema/record.cue`
   (the self-contained `#RecordInput`), `params/cue_types_gen.go`,
   `cmd/serve/main.go`.
-- `charly.yml` — the root project manifest (`discover: candy`).
+- `charly.yml` — the root project manifest (`discover: candy`, `plugin:`).
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 
 ## Related
