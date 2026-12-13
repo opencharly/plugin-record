@@ -3,8 +3,8 @@
 Standalone plugin repo for the `record` live-container check verb
 (`verb:record`). The plugin is a Go module at `candy/plugin-record/` (module path
 `github.com/opencharly/plugin-record/candy/plugin-record`); the root `charly.yml`
-only declares `discover: candy` so the repo is a project and its candy is
-scanned.
+declares `discover: candy`, so the repo is a project and
+its candy is scanned, and in `plugin:` the plugins its documents use.
 
 Canonical files:
 
